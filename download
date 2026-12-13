@@ -1,0 +1,21 @@
+# Environment & Secrets (JANGAN pernah push ke GitHub!)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build artifacts
+node_modules/
+npm-debug.log*
+
+# Legacy spreadsheet / local data dumps (mencegah kebocoran data pengguna)
+sheet-sync/
+*.xlsx
+*.xls
+*.jsonl
+*.sqlite
+*.db
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

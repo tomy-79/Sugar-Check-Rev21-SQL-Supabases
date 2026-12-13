@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Sugar Check! — Editorial UI/UX Design System
+   Palette: Deep Espresso (#221A16), Sweet Cream (#FFF9E6), Sugar Gold (#E6B242), Healthy Green (#28C76F), Warning Yellow (#FFB800), Alert Red (#EA5455)
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #FDFBF4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F6F0E0;
+  --bg-cream: #FFF9E6;
+  --bg-mist: #C7D3DB;
+  --bg-mist-soft: rgba(199, 211, 219, 0.34);
+
+  --ink-primary: #221A16;
+  --ink-brand: #221A16;
+  --ink-secondary: #5C4F45;
+  --ink-muted: #847568;
+
+  --border-subtle: #E8DFCA;
+  --border-strong: #D6C9AE;
+  --accent-taupe: #A79A8A;
+
+  --shadow-xs: 0 1px 2px rgba(38, 33, 29, 0.04);
+  --shadow-sm: 0 1px 2px rgba(38, 33, 29, 0.04), 0 6px 18px -10px rgba(38, 33, 29, 0.08);
+  --shadow-md: 0 2px 6px rgba(38, 33, 29, 0.05), 0 14px 32px -14px rgba(38, 33, 29, 0.12);
+  --shadow-modal: 0 24px 60px -20px rgba(38, 33, 29, 0.28);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lenis Smooth Scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Base Typography & Rendering */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Tabular numbers for nutritional values, percentages & timestamps */
+.tabular-nums,
+#tracker-total-gram,
+#tracker-percent,
+#nav-daily-sugar,
+#nav-daily-limit {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural surface texture for espresso hero & login showcase */
+.surface-espresso-grid {
+  background-color: #3E3630;
+  background-image:
+    radial-gradient(rgba(252, 247, 223, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Refined Card Interaction (Restrained lift, crisp hairline) */
+.card-interactive {
+  transition:
+    transform 0.28s var(--ease-out-quint),
+    box-shadow 0.28s var(--ease-out-quint),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tactile Button Micro-Interaction */
+.btn-tactile {
+  transition:
+    transform 0.18s var(--ease-out-quint),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.btn-tactile:hover {
+  transform: translateY(-1px);
+}
+.btn-tactile:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Focus Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(230, 178, 66, 0.55);
+  outline-offset: 2px;
+}
+
+/* Bottle Visual Hover */
+.bottle-float {
+  filter: drop-shadow(0 10px 14px rgba(38, 33, 29, 0.11));
+  transition:
+    transform 0.36s var(--ease-out-quint),
+    filter 0.36s var(--ease-out-quint);
+  will-change: transform;
+}
+.group:hover .bottle-float {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 16px 22px rgba(38, 33, 29, 0.16));
+}
+.bottle-hero-shadow {
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.32));
+}
+
+/* Word Mask for GSAP Entrance */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Barcode Laser Animation */
+@keyframes scanLaser {
+  0% { top: 12%; opacity: 0.75; }
+  50% { top: 86%; opacity: 1; }
+  100% { top: 12%; opacity: 0.75; }
+}
+.animate-scan-laser {
+  animation: scanLaser 2.4s ease-in-out infinite;
+}
+
+/* Gulu AI Typing Indicator */
+@keyframes bounceDot {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.35; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.typing-dot {
+  animation: bounceDot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Live QR/Barcode Camera Viewport */
+#qr-live-reader,
+#qr-foreign-reader {
+  border: none !important;
+}
+#qr-live-reader video,
+#qr-foreign-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0.75rem;
+}
+#qr-live-reader__scan_region img,
+#qr-live-reader__dashboard,
+#qr-foreign-reader__scan_region img,
+#qr-foreign-reader__dashboard {
+  display: none !important;
+}
+
+/* Warm Minimal Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #D6CFC1;
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #A79A8A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-laser,
+  .typing-dot {
+    animation: none !important;
+  }
+  .card-interactive:hover,
+  .btn-tactile:hover,
+  .group:hover .bottle-float {
+    transform: none !important;
+  }
+}
+
+/* Full-Viewport Tanya AI Shell */
+body.chat-mode-lock {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.chat-viewport-shell {
+  height: calc(100vh - 64px);
+  height: calc(100dvh - 64px);
+}
+
+#chat-messages {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile UI/UX Polish (v34) */
+html, body {
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  #category-filters,
+  #packaging-filters,
+  #sugar-level-filters,
+  #quick-prompts-bar {
+    padding-right: 1rem;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .chat-viewport-shell {
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+  }
+}
+
+
+/* ==================== PIXEL LIFE: SUGAR IMPACT (PRE-LOGIN MINI GAME) ==================== */
+.pixel-life-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-life-panel {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==================== SUGAR CHECK! SIMULATOR (v83) ==================== */
+@keyframes plEnergyBlink {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.45; filter: brightness(1.35); }
+}
+.pl-energy-unstable {
+  animation: plEnergyBlink 0.55s ease-in-out infinite;
+}
+.pl-wood-shelf {
+  background: linear-gradient(180deg, #5A3520 0%, #442615 100%);
+  border: 3px solid #2A160B;
+  box-shadow: inset 0 4px 0 #7C4E32, inset 0 -6px 0 #2E190D;
+}
+.pl-wood-ledge {
+  background: linear-gradient(180deg, #8B5A38 0%, #6A4125 65%, #4A2B17 100%);
+  border-top: 2px solid #A8734C;
+  border-bottom: 3px solid #2A160B;
+}
+.pl-pixel-hud {
+  background: #1B2533;
+  border: 2px solid #33455C;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+.pl-dialog-box {
+  background: #182230;
+  border: 2px solid #E9DEC9;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+
+/* ==========================================================================
+   Sugar Check! — Rev16 Brand Identity & Recommended Palette System
+   Deep Espresso (#221A16) | Sweet Cream (#FFF9E6) | Sugar Gold (#E6B242)
+   Healthy Green (#28C76F) | Warning Yellow (#FFB800) | Alert Red (#EA5455)
+   Mobile #page-produk & #produk-bottom-dock preserved 100% intact.
+   ========================================================================== */
+
+:root {
+  --sc-espresso: #221A16;
+  --sc-espresso-hover: #342923;
+  --sc-cream: #FFF9E6;
+  --sc-gold: #E6B242;
+  --sc-green: #28C76F;
+  --sc-yellow: #FFB800;
+  --sc-red: #EA5455;
+
+  --sc-paper: #FDFBF4;
+  --sc-paper-2: #F6F0E0;
+  --sc-linen: #EFE7D3;
+  --sc-surface: #FFFFFF;
+  --sc-ink: #221A16;
+  --sc-brand: #221A16;
+  --sc-ink-2: #5C4F45;
+  --sc-muted: #847568;
+  --sc-line: #E8DFCA;
+  --sc-line-strong: #D6C9AE;
+  --sc-sage: #28C76F;
+  --sc-ochre: #FFB800;
+  --sc-crimson: #EA5455;
+}
+
+body {
+  background-color: var(--sc-paper);
+  color: var(--sc-ink);
+  letter-spacing: -0.006em;
+}
+
+/* Deep Espresso matte hero & login showcase with subtle Sugar Gold warm glow */
+.surface-espresso-grid {
+  background-color: #221A16;
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgba(230, 178, 66, 0.14) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(255, 249, 230, 0.03) 0%, rgba(0, 0, 0, 0.16) 100%);
+  background-size: auto;
+}
+
+/* Refined translucent cream header */
+header.sticky {
+  background: rgba(253, 251, 244, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sc-line);
+}
+
+/* Desktop navigation pills */
+@media (min-width: 768px) {
+  header nav .nav-btn {
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    letter-spacing: -0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+}
+
+/* Restrained editorial elevation on non-produk surfaces */
+#page-home .card-interactive,
+#page-profil .anim-profil-panel,
+#page-scan .anim-scan-panel,
+#page-login .anim-login-card > div:last-child {
+  border-color: var(--sc-line);
+  box-shadow: 0 1px 2px rgba(34, 26, 22, 0.04);
+}
+
+#page-home .card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #E6B242;
+  box-shadow: 0 14px 30px -20px rgba(34, 26, 22, 0.22);
+}
+
+/* Editorial hero typography */
+.hero-editorial-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.038em;
+  line-height: 1.07;
+}
+
+/* Warm linen override for residual cool mist tints outside #page-produk */
+#page-profil .bg-\[\#C7D3DB\],
+#page-profil .bg-\[\#C7D3DB\]\/28 {
+  background-color: #EFE7D3 !important;
+  border-color: #DFD3B8 !important;
+}
+
+/* Tanya AI (Gulu): warm paper surface & calm reading column */
+#page-chat .chat-viewport-shell {
+  background-color: var(--sc-paper);
+}
+
+#chat-messages {
+  background-color: var(--sc-paper) !important;
+}
+
+#page-chat form {
+  background-color: #FFFFFF;
+  border-color: var(--sc-line-strong);
+  box-shadow: 0 10px 28px -18px rgba(34, 26, 22, 0.22);
+}
+
+/* Modals: crisp border & soft cinematic depth */
+#product-modal-card,
+#auth-guard-card,
+#google-login-card,
+#water-alert-card,
+#manual-log-modal > div {
+  border-radius: 1.25rem;
+  border-color: var(--sc-line);
+  box-shadow: 0 28px 70px -24px rgba(24, 18, 15, 0.38);
+}
+
+/* Desktop enhancements for #page-produk (>= 1024px ONLY) */
+@media (min-width: 1024px) {
+  #page-produk #product-grid {
+    gap: 1.25rem;
+  }
+  #page-produk .anim-product-card {
+    border-radius: 1.15rem;
+    border-color: var(--sc-line);
+    box-shadow: 0 1px 2px rgba(34, 26, 22, 0.03);
+  }
+  #page-produk .anim-product-card:hover {
+    border-color: var(--sc-espresso);
+    box-shadow: 0 16px 32px -20px rgba(34, 26, 22, 0.22);
+  }
+  #page-produk aside {
+    position: sticky;
+    top: 5.25rem;
+  }
+}
+
+/* Strict mobile preservation for #page-produk & curved notched #produk-bottom-dock */
+@media (max-width: 767px) {
+  #produk-bottom-dock {
+    will-change: transform;
+  }
+  #page-produk {
+    padding-bottom: 7.5rem;
+  }
+}
